@@ -2,50 +2,11 @@
 
 This repository uses Thariq's principle of the "Unreasonable Effectiveness of HTML" to explain the broader "effectiveness of HTML": use self-contained HTML artifacts when a human needs to understand, compare, decide, tune, present, or export something back into an AI agent.
 
-In simpler language: sometimes a plain text answer is technically complete but hard to actually use. HTML lets an AI produce a small web page instead of a wall of text. That page can put choices next to each other, highlight the important part, show a diagram, provide sliders or buttons, and give you a clean result to copy back into your next prompt.
-
-This project is written for readers who may not already know the surrounding web, coding, or AI-agent terms. The goal is to explain the idea in plain English first, then show the technical version.
-
 The main entry point is:
 
 - [`html_effectiveness_onboarding/00-index.html`](https://az9713.github.io/html-effectiveness-demo/html_effectiveness_onboarding/00-index.html)
 
 Each artifact is a plain `.html` file with inline CSS and JavaScript. There is no build step. Open the files directly in a browser.
-
-## Plain-English Idea
-
-Markdown is a simple text format. It is what many README files use: headings, bullet points, links, and code blocks. It is good when the document is short or when people need to edit it directly.
-
-HTML is the format web pages use. It can still contain the same facts, but it can also control layout, color, spacing, diagrams, tables, buttons, and small interactive tools. That makes it useful when the reader needs to understand something visually or make a decision.
-
-The point is not that HTML is always better. The point is that HTML can be more effective when the cost of misunderstanding is higher than the cost of generating a richer artifact.
-
-Examples:
-
-- A short checklist belongs in Markdown.
-- A three-option architecture decision may be easier as HTML because the options can sit side by side.
-- A design choice may be easier as HTML because you can see and tune the design instead of reading a description of it.
-- A code review may be easier as HTML because the risky lines, module map, and test gaps can be shown together.
-
-## Terms Used In This Repo
-
-- **Artifact**: A file produced for a specific purpose. In this repo, most artifacts are small HTML pages.
-- **Self-contained HTML**: One `.html` file that includes its own styling and behavior, so it can open directly in a browser without installing a full app.
-- **AI agent**: An AI tool that can do multi-step work, such as reading files, writing code, making a plan, or producing a report.
-- **Export back to the agent**: The HTML page helps you make a choice, then gives you text to paste into the next AI prompt.
-- **GitHub Pages**: A GitHub feature that publishes files from a repository as a website, so the HTML pages render in the browser instead of appearing only as source code.
-- **Playwright smoke test**: A small automated browser check. It opens the pages and verifies that basic interactions work. "Smoke test" means a quick check for obvious breakage, not a full quality audit.
-
-## Explanation Style Used Here
-
-Each lesson tries to avoid assuming the reader already knows the tools. When a concept could be unfamiliar, the intended structure is:
-
-1. Explain the idea in normal language.
-2. Show why it matters.
-3. Show the HTML artifact.
-4. Give the technical detail for readers who want to inspect or reuse it.
-
-For example, instead of only saying "the page exports agent-ready parameters," the simpler explanation is: "after you move the sliders and choose the version you like, the page writes a short instruction you can paste back into the AI."
 
 ## What Was Created
 

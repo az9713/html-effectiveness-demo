@@ -4,8 +4,6 @@ Open `00-index.html` in a browser to start.
 
 This local pack synthesizes the linked Thariq HTML-effectiveness examples, the two local YouTube transcripts, and the public companion gallery. The pages are deliberately plain `.html` files with inline CSS and JavaScript so you can inspect, tweak, and reuse them without a build step.
 
-Plain-English version: the pack shows when it is better to ask an AI for a small web page instead of a long text answer. A web page can arrange ideas visually, put choices side by side, highlight important risks, and give you controls like sliders or buttons.
-
 ## Files
 
 - `00-index.html` - curriculum map and operating rule.
@@ -28,5 +26,3 @@ Plain-English version: the pack shows when it is better to ask an AI for a small
 ## Core Takeaway
 
 HTML effectiveness is not token efficiency. It is decision efficiency: use HTML when layout, visual emphasis, diagrams, controls, or export buttons make a human more likely to read carefully and choose well.
-
-In simpler terms: HTML is useful when it helps you avoid skimming past something important. It is not automatically better than Markdown. It is better when seeing, comparing, clicking, or copying the result makes the work easier.
