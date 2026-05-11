@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 - Effective HTML Principles</title>
+  <style>
+    :root { --bg:#f4efe4; --ink:#15211f; --muted:#65716d; --panel:#fffaf0; --line:#d9cdb8; --green:#2f6f5e; --rust:#b95532; --blue:#285f87; --gold:#c6922d; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--bg); font-family: Georgia, "Times New Roman", serif; line-height:1.55; }
+    nav { position:sticky; top:0; z-index:10; display:flex; gap:10px; align-items:center; padding:12px 20px; border-bottom:1px solid var(--line); background:rgba(244,239,228,.92); backdrop-filter: blur(10px); font-family:ui-monospace, SFMono-Regular, Consolas, monospace; font-size:13px; }
+    nav a { color:var(--green); text-decoration:none; }
+    header { padding:56px clamp(20px, 6vw, 74px) 28px; }
+    h1 { margin:0; max-width:980px; font-size:clamp(42px, 7vw, 88px); line-height:.94; letter-spacing:0; }
+    .lede { max-width:820px; font-size:21px; color:#31413d; }
+    main { padding:0 clamp(20px, 6vw, 74px) 64px; }
+    .two { display:grid; grid-template-columns: .9fr 1.1fr; gap:18px; align-items:start; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:20px; box-shadow:0 14px 40px rgba(37,28,16,.09); }
+    .panel h2, .panel h3 { margin-top:0; }
+    .score { display:grid; gap:10px; }
+    .metric { display:grid; grid-template-columns:160px 1fr 42px; gap:12px; align-items:center; }
+    .bar { height:12px; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:#efe6d7; }
+    .bar span { display:block; height:100%; background:var(--green); }
+    .rust span { background:var(--rust); }
+    code, pre { font-family:ui-monospace, SFMono-Regular, Consolas, monospace; }
+    pre { overflow:auto; padding:14px; background:#17211f; color:#f7f2e8; border-radius:6px; font-size:13px; line-height:1.45; }
+    .matrix { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px; }
+    .card { border:1px solid var(--line); border-radius:8px; padding:16px; background:#fffdf7; }
+    .card strong { color:var(--green); }
+    .tag { display:inline-block; margin:0 6px 6px 0; padding:5px 8px; border:1px solid var(--line); border-radius:999px; font:12px/1 ui-monospace, SFMono-Regular, Consolas, monospace; background:#fff; }
+    .callout { border-left:5px solid var(--rust); padding:14px 16px; background:#fff7e7; margin:18px 0; }
+    table { width:100%; border-collapse:collapse; font-size:15px; }
+    th,td { text-align:left; vertical-align:top; padding:12px; border-top:1px solid var(--line); }
+    th { font-family:ui-monospace, SFMono-Regular, Consolas, monospace; font-size:12px; color:var(--blue); text-transform:uppercase; }
+    @media (max-width: 900px) { .two,.matrix { grid-template-columns:1fr; } nav { overflow:auto; } }
+  </style>
+</head>
+<body>
+  <nav><a href="00-index.html">Index</a><a href="#rule">Rule</a><a href="#examples">Examples</a><a href="#prompts">Prompts</a></nav>
+  <header>
+    <h1>Effective HTML is a human attention tool.</h1>
+    <p class="lede">The point is not "HTML is always better." The point is that agents can now produce richer artifacts than plain text, and richer artifacts are worth paying for when they make you read, compare, decide, or tune instead of skim.</p>
+  </header>
+  <main>
+    <section class="two" id="rule">
+      <div class="panel">
+        <h2>Markdown optimizes writing.</h2>
+        <p>Markdown is excellent for short durable notes, repo docs, diffs, and content humans will edit. It is compact, easy to version, and legible as source.</p>
+        <pre># Add auth to Laravel
+
+Option 1: install Breeze
+- Pro: fast
+- Con: opinionated
+
+Option 2: build custom auth
+- Pro: control
+- Con: more security risk</pre>
+      </div>
+      <div class="panel">
+        <h2>HTML optimizes reading and deciding.</h2>
+        <p>HTML can turn the same content into layout, emphasis, data views, diagrams, tabs, inline code, controls, and export buttons. That matters when the decision is expensive.</p>
+        <div class="score">
+          <div class="metric"><span>Scan key options</span><div class="bar"><span style="width:92%"></span></div><strong>92</strong></div>
+          <div class="metric"><span>Compare code paths</span><div class="bar"><span style="width:86%"></span></div><strong>86</strong></div>
+          <div class="metric"><span>Version cleanly</span><div class="bar rust"><span style="width:44%"></span></div><strong>44</strong></div>
+          <div class="metric"><span>Token thrift</span><div class="bar rust"><span style="width:38%"></span></div><strong>38</strong></div>
+        </div>
+        <div class="callout"><strong>The tradeoff:</strong> HTML often costs more tokens and time, but can reduce the much larger cost of a bad plan, missed risk, or ignored document.</div>
+      </div>
+    </section>
+
+    <section class="panel" id="examples" style="margin-top:18px;">
+      <h2>The five effectiveness moves</h2>
+      <div class="matrix">
+        <div class="card"><strong>1. Spatialize.</strong><p>Put alternatives side-by-side so you can compare without holding the previous section in memory.</p><span class="tag">&lt;section&gt;</span><span class="tag">CSS grid</span><span class="tag">&lt;table&gt;</span></div>
+        <div class="card"><strong>2. Emphasize.</strong><p>Use callouts, severity tags, root-cause boxes, and visual hierarchy to direct attention to the part that matters.</p><span class="tag">color</span><span class="tag">border-left</span><span class="tag">badges</span></div>
+        <div class="card"><strong>3. Diagram.</strong><p>Draw the flow, module, architecture, sequence, or state machine instead of describing it linearly.</p><span class="tag">&lt;svg&gt;</span><span class="tag">arrows</span><span class="tag">labels</span></div>
+        <div class="card"><strong>4. Interact.</strong><p>Expose the knobs: sliders, toggles, tabs, filters, live previews, and clickable flows.</p><span class="tag">&lt;input&gt;</span><span class="tag">JS</span><span class="tag">iframe</span></div>
+        <div class="card"><strong>5. Export.</strong><p>End with a clean thing to paste back into the agent: chosen option, parameters, markdown, config diff, or prompt.</p><span class="tag">copy button</span><span class="tag">textarea</span><span class="tag">JSON</span></div>
+        <div class="card"><strong>6. Stay scoped.</strong><p>Make a throwaway artifact for the decision in front of you. Do not turn every note into a miniature app.</p><span class="tag">self-contained</span><span class="tag">no build</span></div>
+      </div>
+    </section>
+
+    <section class="panel" id="prompts" style="margin-top:18px;">
+      <h2>Prompt patterns to reuse</h2>
+      <table>
+        <thead><tr><th>Situation</th><th>Prompt shape</th><th>Must include</th></tr></thead>
+        <tbody>
+          <tr><td>Decision / plan</td><td><code>Create a self-contained HTML artifact comparing three approaches...</code></td><td>Pros, cons, code snippets, risk table, recommendation, copyable decision.</td></tr>
+          <tr><td>Code review</td><td><code>Render the diff with inline annotations and a reviewer focus map...</code></td><td>Severity tags, file anchors, exact diff excerpts, test gaps.</td></tr>
+          <tr><td>Learning</td><td><code>Teach me this subsystem as an HTML explainer...</code></td><td>TL;DR, diagram, collapsible path, glossary, runnable examples.</td></tr>
+          <tr><td>Prototype</td><td><code>Make a throwaway HTML playground for this UI interaction...</code></td><td>Live preview, sliders/toggles, copy CSS or parameters.</td></tr>
+          <tr><td>Report</td><td><code>Turn this incident/status update into an HTML report...</code></td><td>Root cause, timeline, chart, owner checklist, unresolved risks.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

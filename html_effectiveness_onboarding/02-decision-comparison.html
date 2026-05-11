@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 - Side-by-side Decision Artifact</title>
+  <style>
+    :root { --bg:#eef2ee; --ink:#16201d; --muted:#66726e; --panel:#fbf8ef; --line:#cad3ca; --green:#24715f; --rust:#b95532; --blue:#2a6387; --gold:#ba8424; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:linear-gradient(180deg,#f6f4ec,var(--bg)); font-family:Georgia,"Times New Roman",serif; line-height:1.5; }
+    nav { display:flex; gap:10px; padding:12px 20px; border-bottom:1px solid var(--line); background:#f6f4ec; font:13px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    nav a { color:var(--green); text-decoration:none; }
+    header { padding:42px clamp(18px,5vw,60px) 18px; }
+    h1 { margin:0; font-size:clamp(38px,6vw,72px); line-height:.96; letter-spacing:0; }
+    .lede { max-width:780px; font-size:20px; color:#33413d; }
+    main { padding:0 clamp(18px,5vw,60px) 52px; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:12px 0 18px; }
+    button { border:1px solid var(--line); background:#fffaf0; color:var(--ink); border-radius:6px; padding:9px 12px; cursor:pointer; font:700 13px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    button.active { background:var(--green); color:white; border-color:var(--green); }
+    .options { display:grid; grid-template-columns:repeat(3, minmax(250px, 1fr)); gap:16px; align-items:start; }
+    .option { background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; box-shadow:0 16px 40px rgba(23,32,29,.09); }
+    .option header { padding:18px; border-bottom:1px solid var(--line); background:#fffdf7; }
+    .option h2 { margin:0; font-size:26px; }
+    .badge { display:inline-block; margin-top:8px; padding:5px 8px; border-radius:999px; background:#e8f1ed; color:var(--green); font:12px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .content { padding:16px; }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .mini { padding:10px; border:1px solid var(--line); border-radius:6px; background:#fffdf7; }
+    .mini h3 { margin:0 0 6px; color:var(--blue); font:700 12px ui-monospace,SFMono-Regular,Consolas,monospace; text-transform:uppercase; }
+    ul { margin:0; padding-left:18px; }
+    pre { margin:14px 0 0; overflow:auto; padding:12px; border-radius:6px; background:#13201d; color:#f4efe4; font:13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .risk { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+    .risk span { padding:4px 7px; border-radius:999px; border:1px solid var(--line); background:white; font:12px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .recommend { margin-top:18px; display:grid; grid-template-columns:1fr 280px; gap:16px; }
+    .panel { background:#fffaf0; border:1px solid var(--line); border-radius:8px; padding:18px; }
+    textarea { width:100%; min-height:132px; resize:vertical; border:1px solid var(--line); border-radius:6px; padding:12px; background:#fffdf7; font:13px ui-monospace,SFMono-Regular,Consolas,monospace; color:var(--ink); }
+    @media (max-width:1000px){ .options,.recommend{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <nav><a href="00-index.html">Index</a><a href="01-effective-html-principles.html">Principles</a><a href="#export">Export</a></nav>
+  <header>
+    <h1>Side-by-side beats scroll-and-remember.</h1>
+    <p class="lede">This is the core planning artifact: ask the agent for options, but make it lay them out as a decision surface with tradeoffs, code, risk, and a final recommendation.</p>
+  </header>
+  <main>
+    <div class="toolbar" aria-label="Filters">
+      <button class="active" data-filter="all">All options</button>
+      <button data-filter="low-risk">Low risk</button>
+      <button data-filter="fast">Fastest</button>
+      <button data-filter="strategic">Best foundation</button>
+    </div>
+    <section class="options">
+      <article class="option" data-tags="fast low-risk">
+        <header><h2>Patch existing auth</h2><span class="badge">Fastest path</span></header>
+        <div class="content">
+          <p>Use the current login form and add missing reset, register, and route guards.</p>
+          <div class="pair">
+            <div class="mini"><h3>Pros</h3><ul><li>Smallest diff</li><li>Easy rollback</li><li>No migration surprise</li></ul></div>
+            <div class="mini"><h3>Cons</h3><ul><li>Keeps drift</li><li>Security burden remains</li><li>More custom tests</li></ul></div>
+          </div>
+          <pre>Route::middleware('guest')->group(function () {
+  Route::get('/register', RegisterController::class);
+  Route::post('/forgot-password', ResetLinkController::class);
+});</pre>
+          <div class="risk"><span>Risk: medium</span><span>Time: 1 day</span><span>Reuse: low</span></div>
+        </div>
+      </article>
+      <article class="option" data-tags="low-risk strategic">
+        <header><h2>Adopt starter kit</h2><span class="badge">Recommended</span></header>
+        <div class="content">
+          <p>Install the framework starter kit and reconcile its auth routes with the existing app.</p>
+          <div class="pair">
+            <div class="mini"><h3>Pros</h3><ul><li>Known patterns</li><li>Docs and tests exist</li><li>Better long-term base</li></ul></div>
+            <div class="mini"><h3>Cons</h3><ul><li>Merge work</li><li>Style reconciliation</li><li>Needs route audit</li></ul></div>
+          </div>
+          <pre>composer require laravel/breeze --dev
+php artisan breeze:install blade
+php artisan migrate
+npm run build</pre>
+          <div class="risk"><span>Risk: low</span><span>Time: 2 days</span><span>Reuse: high</span></div>
+        </div>
+      </article>
+      <article class="option" data-tags="strategic">
+        <header><h2>External identity</h2><span class="badge">Enterprise-ready</span></header>
+        <div class="content">
+          <p>Use a hosted identity provider and keep the app focused on product permissions.</p>
+          <div class="pair">
+            <div class="mini"><h3>Pros</h3><ul><li>SSO path</li><li>Less password logic</li><li>Audit features</li></ul></div>
+            <div class="mini"><h3>Cons</h3><ul><li>Vendor dependency</li><li>Account model changes</li><li>Setup overhead</li></ul></div>
+          </div>
+          <pre>OIDC_ISSUER=https://identity.example.com
+OIDC_CLIENT_ID=...
+OIDC_REDIRECT_URI=/auth/callback</pre>
+          <div class="risk"><span>Risk: medium</span><span>Time: 3-5 days</span><span>Reuse: high</span></div>
+        </div>
+      </article>
+    </section>
+    <section class="recommend" id="export">
+      <div class="panel">
+        <h2>Recommendation</h2>
+        <p>Choose <strong>Adopt starter kit</strong> when the app is still early enough to tolerate a two-day reconciliation. It pays down custom-auth risk without bringing in a vendor. Choose the patch only if a release is blocked today; choose hosted identity if SSO is already a near-term requirement.</p>
+      </div>
+      <div class="panel">
+        <h2>Copy back to agent</h2>
+        <textarea id="decision">Decision: adopt the framework starter kit.
+Reason: lower custom-auth risk while preserving local ownership.
+Next: install starter kit, reconcile routes, run auth tests, document route changes.</textarea>
+        <button id="copy">Copy decision</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const buttons = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('.option');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      cards.forEach(card => {
+        card.style.display = filter === 'all' || card.dataset.tags.includes(filter) ? '' : 'none';
+      });
+    }));
+    document.getElementById('copy').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(document.getElementById('decision').value);
+      document.getElementById('copy').textContent = 'Copied';
+      setTimeout(() => document.getElementById('copy').textContent = 'Copy decision', 1200);
+    });
+  </script>
+</body>
+</html>

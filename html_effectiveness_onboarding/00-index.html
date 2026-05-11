@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Effectiveness Onboarding</title>
+  <style>
+    :root {
+      --ink: #17211f;
+      --muted: #5d6a66;
+      --paper: #f7f2e8;
+      --panel: #fffaf0;
+      --line: #d7ccb8;
+      --green: #2f6f5e;
+      --rust: #b95532;
+      --blue: #285f87;
+      --gold: #c6922d;
+      --shadow: 0 18px 50px rgba(38, 30, 18, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(23,33,31,.04) 1px, transparent 1px) 0 0 / 42px 42px,
+        linear-gradient(180deg, #f9f5ed, var(--paper));
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+    }
+    header {
+      min-height: 64vh;
+      display: grid;
+      align-items: end;
+      padding: clamp(28px, 6vw, 72px);
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 70% 20%, rgba(198,146,45,.14), transparent 30%),
+        linear-gradient(135deg, rgba(47,111,94,.12), transparent 42%);
+    }
+    .kicker { color: var(--rust); font: 700 13px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    h1 {
+      max-width: 980px;
+      margin: 12px 0 16px;
+      font-size: clamp(44px, 9vw, 116px);
+      line-height: .88;
+      letter-spacing: 0;
+    }
+    .lede {
+      max-width: 760px;
+      font-size: clamp(18px, 2.2vw, 26px);
+      color: #35423e;
+    }
+    main { padding: clamp(22px, 5vw, 56px); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .lesson {
+      display: grid;
+      min-height: 250px;
+      padding: 22px;
+      color: inherit;
+      text-decoration: none;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .lesson:hover { transform: translateY(-3px); border-color: var(--green); }
+    .lesson small { font: 700 12px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--blue); }
+    .lesson h2 { margin: 10px 0 8px; font-size: 27px; line-height: 1.05; }
+    .lesson p { margin: 0; color: var(--muted); }
+    .lesson .artifact { align-self: end; margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font: 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: #fff;
+    }
+    .map {
+      max-width: 1180px;
+      margin: 34px auto 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,250,240,.76);
+    }
+    .map h2 { margin: 0 0 12px; }
+    .map table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { padding: 12px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--green); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; text-transform: uppercase; }
+    @media (max-width: 720px) {
+      header { min-height: auto; }
+      .map { overflow-x: auto; }
+      .map table { min-width: 680px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="kicker">Local HTML effectiveness curriculum</div>
+      <h1>Documents you actually read.</h1>
+      <p class="lede">This pack turns the "HTML is more effective than Markdown" idea into a practical onboarding sequence. Each page is a standalone artifact: open it, inspect the source, tweak it, and reuse the prompt pattern with your agents.</p>
+    </div>
+  </header>
+  <main>
+    <section class="grid" aria-label="Lesson files">
+      <a class="lesson" href="01-effective-html-principles.html">
+        <small>01 / PRINCIPLES</small>
+        <h2>When HTML beats Markdown</h2>
+        <p>A decision matrix for when the extra tokens are worth it: comparison, visual structure, interaction, export, and review.</p>
+        <div class="artifact"><span class="pill">matrix</span><span class="pill">examples</span><span class="pill">prompts</span></div>
+      </a>
+      <a class="lesson" href="02-decision-comparison.html">
+        <small>02 / PLANNING</small>
+        <h2>Side-by-side decisions</h2>
+        <p>Turn "give me options" into a visual artifact with pros, cons, code, risk, and a recommendation you can inspect.</p>
+        <div class="artifact"><span class="pill">cards</span><span class="pill">code</span><span class="pill">filters</span></div>
+      </a>
+      <a class="lesson" href="03-code-review-map.html">
+        <small>03 / UNDERSTANDING</small>
+        <h2>Annotated review and module map</h2>
+        <p>Use HTML when code shape matters: annotated diffs, call paths, severity tags, and a reviewer focus list.</p>
+        <div class="artifact"><span class="pill">diff</span><span class="pill">svg map</span><span class="pill">anchors</span></div>
+      </a>
+      <a class="lesson" href="04-prototype-playground.html">
+        <small>04 / PLAYGROUND</small>
+        <h2>Interactive prototype tuner</h2>
+        <p>A live checkout-button playground with sliders and copyable parameters, modeled after the "make a playground" workflow.</p>
+        <div class="artifact"><span class="pill">sliders</span><span class="pill">live preview</span><span class="pill">export</span></div>
+      </a>
+      <a class="lesson" href="05-report-timeline.html">
+        <small>05 / REPORTING</small>
+        <h2>Status and incident reports</h2>
+        <p>Replace a vertical wall of updates with root-cause callouts, timelines, tables, charts, and action checklists.</p>
+        <div class="artifact"><span class="pill">timeline</span><span class="pill">chart</span><span class="pill">checklist</span></div>
+      </a>
+      <a class="lesson" href="06-export-editor.html">
+        <small>06 / LOOP</small>
+        <h2>Export back to the agent</h2>
+        <p>The highest leverage HTML artifacts are not just readable. They produce a clean decision, prompt, patch note, or plan.</p>
+        <div class="artifact"><span class="pill">editor</span><span class="pill">markdown export</span><span class="pill">prompt</span></div>
+      </a>
+    </section>
+
+    <section class="map">
+      <h2>The operating rule</h2>
+      <table>
+        <thead>
+          <tr><th>Use Markdown when</th><th>Use HTML when</th><th>Ask the agent for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The output is short, version-controlled, mostly prose, or meant for humans to edit line-by-line.</td>
+            <td>The output is long, visual, comparative, interactive, or likely to be skimmed incorrectly.</td>
+            <td>A single self-contained HTML file with CSS/JS inline, clear source basis, and a copy/export block.</td>
+          </tr>
+          <tr>
+            <td>You need a durable spec that belongs in a repo and will survive diffs cleanly.</td>
+            <td>You need to choose between paths, review a PR, understand a module, present to a PM, tune a UI, or explore a concept.</td>
+            <td>Side-by-side options, diagrams, tables, anchors, collapsible detail, examples, and an explicit recommendation.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

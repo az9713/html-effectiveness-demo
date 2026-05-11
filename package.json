@@ -1,0 +1,12 @@
+{
+  "name": "html-effectiveness-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node html_effectiveness_onboarding/verify_html_pack.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}

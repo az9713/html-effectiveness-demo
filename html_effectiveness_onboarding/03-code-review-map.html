@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 - Code Review Map</title>
+  <style>
+    :root { --bg:#f3f0ea; --ink:#18221f; --muted:#64716d; --panel:#fffaf0; --line:#d4c8b6; --green:#2f6f5e; --rust:#b95532; --blue:#285f87; --gold:#c6922d; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,"Times New Roman",serif; line-height:1.5; }
+    nav { position:sticky; top:0; z-index:5; display:flex; gap:10px; padding:12px 20px; border-bottom:1px solid var(--line); background:rgba(243,240,234,.94); font:13px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    nav a { color:var(--green); text-decoration:none; }
+    header { padding:42px clamp(18px,5vw,62px) 20px; }
+    h1 { margin:0; font-size:clamp(38px,6vw,74px); line-height:.96; letter-spacing:0; }
+    .lede { max-width:820px; color:#34423e; font-size:20px; }
+    main { padding:0 clamp(18px,5vw,62px) 56px; }
+    .layout { display:grid; grid-template-columns:310px 1fr; gap:16px; align-items:start; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; box-shadow:0 14px 36px rgba(24,34,31,.08); }
+    .panel h2 { margin-top:0; }
+    .focus a { display:block; padding:9px 0; color:var(--blue); text-decoration:none; border-top:1px solid var(--line); }
+    .map svg { width:100%; height:auto; display:block; }
+    .node { fill:#fffdf7; stroke:#b9aa92; stroke-width:1.2; }
+    .hot { fill:#fff1dd; stroke:var(--rust); stroke-width:2; }
+    .arrow { stroke:#70807a; stroke-width:2; fill:none; marker-end:url(#arrow); }
+    .label { font: 14px Georgia, serif; fill:#18221f; }
+    .small { font: 11px ui-monospace, SFMono-Regular, Consolas, monospace; fill:#5e6b67; }
+    .diff { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:13px; background:#13201d; color:#f6f0e4; border-radius:8px; overflow:hidden; }
+    .line { display:grid; grid-template-columns:44px 1fr 220px; gap:0; border-top:1px solid rgba(255,255,255,.08); }
+    .line span { padding:8px 10px; }
+    .num { color:#94a49f; text-align:right; background:#0f1917; }
+    .add { background:rgba(47,111,94,.25); }
+    .warn { background:rgba(185,85,50,.22); }
+    .note { background:#fff7e4; color:#3e3021; border-left:1px solid rgba(255,255,255,.14); font-family:Georgia,"Times New Roman",serif; }
+    .sev { display:inline-block; padding:2px 6px; border-radius:999px; background:var(--rust); color:white; font:11px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    details { border-top:1px solid var(--line); padding:12px 0; }
+    summary { cursor:pointer; font-weight:700; color:var(--green); }
+    @media(max-width:980px){ .layout{grid-template-columns:1fr;} .line{grid-template-columns:44px 1fr;} .note{grid-column:2;} }
+  </style>
+</head>
+<body>
+  <nav><a href="00-index.html">Index</a><a href="#map">Module map</a><a href="#diff">Annotated diff</a><a href="#prompt">Prompt</a></nav>
+  <header>
+    <h1>When code has shape, make the shape visible.</h1>
+    <p class="lede">HTML is effective for reviews because diffs, call graphs, data flow, and risk are spatial. The artifact can tell reviewers where to look instead of asking them to reconstruct the change from a scroll.</p>
+  </header>
+  <main class="layout">
+    <aside class="panel focus">
+      <h2>Reviewer focus</h2>
+      <a href="#diff">1. Does the stream close on abort?</a>
+      <a href="#map">2. Is backpressure preserved?</a>
+      <a href="#tests">3. Missing tests to add</a>
+      <a href="#prompt">4. Prompt pattern</a>
+      <p><strong>Effective move:</strong> combine navigation, exact code excerpts, and severity tags so the review is guided without hiding the evidence.</p>
+    </aside>
+    <section>
+      <article class="panel map" id="map">
+        <h2>Module map</h2>
+        <svg viewBox="0 0 920 360" role="img" aria-label="Streaming module map">
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#70807a"></path></marker></defs>
+          <rect class="node" x="30" y="70" width="160" height="80" rx="8"></rect><text class="label" x="55" y="106">HTTP route</text><text class="small" x="55" y="128">/api/chat</text>
+          <rect class="hot" x="260" y="55" width="180" height="110" rx="8"></rect><text class="label" x="290" y="99">Stream adapter</text><text class="small" x="290" y="123">new abort path</text>
+          <rect class="node" x="515" y="70" width="160" height="80" rx="8"></rect><text class="label" x="545" y="106">Model client</text><text class="small" x="545" y="128">token iterator</text>
+          <rect class="node" x="705" y="205" width="170" height="80" rx="8"></rect><text class="label" x="730" y="241">Telemetry</text><text class="small" x="730" y="263">usage + finish reason</text>
+          <rect class="node" x="270" y="235" width="170" height="80" rx="8"></rect><text class="label" x="298" y="271">Response writer</text><text class="small" x="298" y="293">flush chunks</text>
+          <path class="arrow" d="M190 110 C220 110 230 110 260 110"></path>
+          <path class="arrow" d="M440 110 C470 110 485 110 515 110"></path>
+          <path class="arrow" d="M350 165 C350 195 352 210 355 235"></path>
+          <path class="arrow" d="M595 150 C625 205 665 235 705 245"></path>
+        </svg>
+      </article>
+      <article class="panel" id="diff" style="margin-top:16px;">
+        <h2>Annotated diff excerpt</h2>
+        <div class="diff">
+          <div class="line"><span class="num">42</span><span>const stream = await model.responses.create({ input });</span><span class="note">Baseline model call.</span></div>
+          <div class="line add"><span class="num">43</span><span>const abort = req.signal;</span><span class="note">Good: request abort becomes visible.</span></div>
+          <div class="line warn"><span class="num">44</span><span>for await (const event of stream) {</span><span class="note"><span class="sev">P1</span> Missing abort check inside iterator.</span></div>
+          <div class="line add"><span class="num">45</span><span>  writer.write(encode(event.delta));</span><span class="note">Needs backpressure handling.</span></div>
+          <div class="line warn"><span class="num">46</span><span>  telemetry.count(event.tokens);</span><span class="note"><span class="sev">P2</span> Count after successful write only.</span></div>
+        </div>
+      </article>
+      <article class="panel" id="tests" style="margin-top:16px;">
+        <h2>Test gaps</h2>
+        <details open><summary>Abort mid-stream</summary><p>Simulate a client disconnect after the second chunk. Assert that the model iterator is cancelled and the writer closes exactly once.</p></details>
+        <details><summary>Slow consumer</summary><p>Make <code>writer.write()</code> return a delayed promise. Assert that the loop awaits it before reading the next model event.</p></details>
+        <details><summary>Telemetry integrity</summary><p>Emit a write failure and verify that partial token counts are marked as incomplete rather than final usage.</p></details>
+      </article>
+      <article class="panel" id="prompt" style="margin-top:16px;">
+        <h2>Prompt pattern</h2>
+        <pre style="white-space:pre-wrap">Help me review this PR by creating a self-contained HTML artifact.
+Focus on streaming, abort handling, and backpressure.
+Include: module map, annotated diff excerpts, severity-coded findings, reviewer focus anchors, test gaps, and a concise recommendation.</pre>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
